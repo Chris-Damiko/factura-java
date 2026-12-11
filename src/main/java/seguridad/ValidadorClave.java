@@ -6,9 +6,25 @@ public class ValidadorClave {
 
     public boolean esValida(String clave, String cedula) {
         return clave != null
-                && clave.length() >= LONGITUD_MINIMA
-                && clave.chars().anyMatch(Character::isUpperCase)
-                && clave.chars().anyMatch(Character::isDigit)
-                && !clave.contains(cedula);
+                && tieneLongitudMinima(clave)
+                && tieneMayuscula(clave)
+                && tieneNumero(clave)
+                && noContieneCedula(clave, cedula);
+    }
+
+    private boolean tieneLongitudMinima(String clave) {
+        return clave.length() >= LONGITUD_MINIMA;
+    }
+
+    private boolean tieneMayuscula(String clave) {
+        return clave.chars().anyMatch(Character::isUpperCase);
+    }
+
+    private boolean tieneNumero(String clave) {
+        return clave.chars().anyMatch(Character::isDigit);
+    }
+
+    private boolean noContieneCedula(String clave, String cedula) {
+        return !clave.contains(cedula);
     }
 }
