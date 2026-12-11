@@ -34,4 +34,9 @@ class ValidadorClaveTest {
     void rechazaClaveQueContieneLaCedula() {
         assertFalse(validador.esValida("Clave0912345678", CEDULA));
     }
+
+    @Test
+    void rechazaClaveNula() {
+        assertFalse(validador.esValida(null, CEDULA));
+    }
 }
