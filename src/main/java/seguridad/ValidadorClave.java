@@ -2,7 +2,9 @@ package seguridad;
 
 public class ValidadorClave {
 
+    private static final int LONGITUD_MINIMA = 12;
+
     public boolean esValida(String clave, String cedula) {
-        return clave.length() >= 12;
+        return clave.length() >= LONGITUD_MINIMA;
     }
 }
