@@ -19,4 +19,9 @@ class ValidadorClaveTest {
     void aceptaClaveDeDoceCaracteresQueCumpleTodo() {
         assertTrue(validador.esValida("Abcdefghij1x", CEDULA));
     }
+
+    @Test
+    void rechazaClaveSinMayuscula() {
+        assertFalse(validador.esValida("abcdefghij1x", CEDULA));
+    }
 }
