@@ -24,4 +24,9 @@ class ValidadorClaveTest {
     void rechazaClaveSinMayuscula() {
         assertFalse(validador.esValida("abcdefghij1x", CEDULA));
     }
+
+    @Test
+    void rechazaClaveSinNumero() {
+        assertFalse(validador.esValida("Abcdefghijkx", CEDULA));
+    }
 }
