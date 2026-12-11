@@ -14,4 +14,9 @@ class ValidadorClaveTest {
     void rechazaClaveDeOnceCaracteres() {
         assertFalse(validador.esValida("Abcdefghi1x", CEDULA));
     }
+
+    @Test
+    void aceptaClaveDeDoceCaracteresQueCumpleTodo() {
+        assertTrue(validador.esValida("Abcdefghij1x", CEDULA));
+    }
 }
